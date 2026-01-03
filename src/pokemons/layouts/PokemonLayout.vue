@@ -16,7 +16,10 @@ const routeLinks: RouterLink[] =
 <template>
   <div>
     <NavBar :links="routeLinks" is-secondary />
+    <!-- <Suspense> -->
     <RouterView />
+    <!-- <template #fallback>Loading...</template>
+    </Suspense> -->
   </div>
 </template>
 <style scoped></style>
