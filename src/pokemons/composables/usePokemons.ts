@@ -1,28 +1,24 @@
-import { computed, onMounted, ref } from 'vue'
+import { computed } from 'vue'
 import { getPokemons } from '../helpers/get-pokemons'
-import type { Pokemon } from '../interfaces/pokemons'
-
-const pokemons = ref<Pokemon[]>([])
-const isLoading = ref(true)
+import { useQuery } from '@tanstack/vue-query'
 
 export const usePokemons = () => {
-  // if (pokemons.value.length === 0) {
-  //   getPokemons().then((data) => {
-  //     pokemons.value = data
-  //     isLoading.value = false
-  //   })
-  // }
-
-  onMounted(async () => {
-    const data = await getPokemons()
-    pokemons.value = data
-    isLoading.value = false
+  const {
+    isLoading,
+    isError,
+    error,
+    data: pokemons,
+  } = useQuery({
+    queryKey: ['pokemons'],
+    queryFn: getPokemons,
   })
 
   return {
     pokemons,
     isLoading,
+    isError,
+    error,
 
-    count: computed(() => pokemons.value.length),
+    count: computed(() => pokemons.value?.length ?? 0),
   }
 }
